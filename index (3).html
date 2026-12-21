@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="verde">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Currículo online de Lucas — Analista de Suporte de TI / Help Desk e desenvolvedor júnior em formação, de Mongaguá/SP. Fale direto comigo no WhatsApp: +55 13 99622-9313.">
+<meta name="theme-color" content="#010604">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Lucas — Suporte de TI &amp; Desenvolvedor Júnior">
+<meta property="og:description" content="Suporte de TI / Help Desk desde 2018, ADS em andamento e projetos web próprios. Mongaguá/SP — fale direto comigo no WhatsApp.">
+<link rel="icon" href="data:,">
+<title>Lucas — Suporte de TI &amp; Desenvolvedor Júnior</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Lucas","jobTitle":"Analista de Suporte de TI / Help Desk","telephone":"+5513996229313","address":{"@type":"PostalAddress","addressLocality":"Mongaguá","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/in/lucas-santos-dev-jr"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#010604; --bg2:#02120a; --panel:rgba(2,24,13,.85); --panel2:rgba(0,40,20,.5);
+  --ink:#d6ffe2; --dim:#8fd3a6; --faint:#4c8a62;
+  --neon:#00ff66; --neon-soft:rgba(0,255,102,.5); --neon-faint:rgba(0,255,102,.13);
+  --warn:#ffb000; --line:rgba(0,255,102,.36);
+  --glow:0 0 6px rgba(0,255,102,.7),0 0 22px rgba(0,255,102,.25);
+}
+html[data-theme="ambar"]{
+  --bg:#0a0500; --bg2:#170d01; --panel:rgba(30,18,2,.87); --panel2:rgba(48,30,0,.5);
+  --ink:#ffedc9; --dim:#e0b264; --faint:#99702c;
+  --neon:#ffb000; --neon-soft:rgba(255,176,0,.5); --neon-faint:rgba(255,176,0,.12);
+  --line:rgba(255,176,0,.38);
+  --glow:0 0 6px rgba(255,176,0,.7),0 0 22px rgba(255,176,0,.25);
+}
+html[data-theme="ciano"]{
+  --bg:#00070a; --bg2:#01141c; --panel:rgba(1,26,36,.87); --panel2:rgba(0,44,60,.5);
+  --ink:#d9f7ff; --dim:#74c6da; --faint:#357b90;
+  --neon:#00e5ff; --neon-soft:rgba(0,229,255,.5); --neon-faint:rgba(0,229,255,.12);
+  --line:rgba(0,229,255,.38);
+  --glow:0 0 6px rgba(0,229,255,.7),0 0 22px rgba(0,229,255,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{
+  margin:0;overflow-x:hidden;
+  background:
+    radial-gradient(1100px 600px at 50% -10%,var(--bg2),transparent 70%),
+    radial-gradient(700px 500px at 95% 105%,var(--panel2),transparent 70%),
+    var(--bg);
+  color:var(--ink);font-family:"Share Tech Mono",ui-monospace,Menlo,Consolas,monospace;
+  font-size:16.5px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--neon);color:#001507}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:61;
+  background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5) 100%)}
+.stars{position:fixed;inset:0;width:100%;height:100%;max-width:100vw;pointer-events:none;z-index:0;opacity:.65}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 18px 64px}
+button{font:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+a{color:var(--neon)}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  padding:12px 0;background:linear-gradient(180deg,var(--bg) 80%,transparent)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--neon);text-shadow:var(--glow);letter-spacing:.14em;font-size:.85rem}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:var(--glow);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.topright{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.clock{border:1px solid var(--line);padding:8px 12px;color:var(--dim);font-size:.82rem;background:var(--panel)}
+.clock b{color:var(--neon);font-weight:400;text-shadow:var(--glow)}
+.themes{display:flex;border:1px solid var(--line);background:var(--panel)}
+.themes button{background:transparent;border:0;color:var(--dim);padding:8px 14px;letter-spacing:.08em;font-size:.8rem}
+.themes button[aria-pressed="true"]{background:var(--neon);color:#001507}
+.themes button:hover{color:var(--neon)}
+.themes button[aria-pressed="true"]:hover{color:#001507}
+nav.menu{display:flex;flex-wrap:wrap;gap:4px 18px;padding:2px 0 0}
+nav.menu a{color:var(--dim);text-decoration:none;font-size:.85rem;letter-spacing:.1em;padding:8px 2px;display:inline-flex;align-items:center;min-height:36px}
+nav.menu a:hover{color:var(--neon);text-shadow:var(--glow)}
+nav.menu a::before{content:"> ";color:var(--faint)}
+
+/* hero */
+.hero{padding:38px 0 8px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr);gap:26px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.sig{color:var(--dim);font-size:.85rem;letter-spacing:.22em;margin:0}
+.sig::before{content:"▸ "}
+h1{font-family:"VT323",monospace;font-weight:400;margin:4px 0 0;line-height:.92;
+  font-size:clamp(4rem,12vw,7.6rem);color:var(--neon);text-shadow:var(--glow)}
+h1 .sobrenome{color:var(--ink);text-shadow:0 0 18px var(--neon-soft)}
+.cursor{display:inline-block;width:.5em;height:.85em;background:var(--neon);vertical-align:-.06em;margin-left:.1em;
+  box-shadow:var(--glow);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cargo{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--ink);margin:14px 0 0}
+.cargo b{color:var(--neon);font-weight:400;text-shadow:var(--glow)}
+.lede{max-width:600px;color:var(--dim);margin:14px 0 0}
+.lede b{color:var(--ink);font-weight:400}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border:1px solid var(--neon);
+  color:#001507;background:var(--neon);padding:13px 22px;letter-spacing:.1em;font-size:.92rem;box-shadow:var(--glow);min-height:48px}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--neon);box-shadow:none}
+.btn.ghost:hover{background:var(--neon-faint)}
+.hero-facts{display:flex;flex-wrap:wrap;margin-top:30px;border:1px solid var(--line);background:var(--panel)}
+.hero-facts div{flex:1 1 140px;padding:13px 16px;border-right:1px solid var(--line)}
+.hero-facts div:last-child{border-right:0}
+.hero-facts span{display:block;color:var(--faint);font-size:.7rem;letter-spacing:.2em}
+.hero-facts strong{font-family:"VT323",monospace;font-weight:400;font-size:1.65rem;color:var(--neon);text-shadow:var(--glow);line-height:1.15}
+
+/* panels */
+.panel{border:1px solid var(--line);background:var(--panel);position:relative;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.4)}
+.panel::before,.panel::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--neon);border-style:solid;pointer-events:none}
+.panel::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.panel::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;
+  padding:10px 16px;border-bottom:1px solid var(--line);color:var(--neon);letter-spacing:.16em;font-size:.8rem;text-shadow:var(--glow)}
+.panel-head .tag{color:var(--faint);letter-spacing:.08em;text-shadow:none}
+.panel-body{padding:18px}
+section{margin-top:52px}
+.sec-title{font-family:"VT323",monospace;font-weight:400;font-size:clamp(2.1rem,5vw,3rem);color:var(--neon);
+  text-shadow:var(--glow);margin:0 0 8px;line-height:1}
+.sec-sub{color:var(--dim);margin:0 0 22px;max-width:700px}
+
+/* status / terminal card */
+.status-rows{display:grid;gap:0}
+.status-rows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.status-rows div:last-child{border-bottom:0}
+.status-rows span{color:var(--faint);letter-spacing:.12em;font-size:.78rem;padding-top:3px;white-space:nowrap}
+.status-rows b{color:var(--ink);font-weight:400;text-align:right}
+.status-rows b .ok{color:var(--neon);text-shadow:var(--glow)}
+.term-mini{padding:16px 18px;font-size:.95rem;min-height:118px}
+.term-mini p{margin:0 0 8px;color:var(--dim);word-break:break-word}
+.term-mini .prompt{color:var(--neon)}
+.term-mini .out{color:var(--ink)}
+
+/* sobre */
+.sobre{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr);gap:18px;align-items:start}
+@media(max-width:900px){.sobre{grid-template-columns:1fr}}
+.sobre p{color:var(--dim);margin:0 0 14px}
+.sobre p:last-child{margin-bottom:0}
+.sobre b{color:var(--ink);font-weight:400}
+.radar-box{padding:18px;display:grid;justify-items:center;gap:14px}
+.radar{width:min(220px,68vw);aspect-ratio:1}
+.radar .ring{fill:none;stroke:var(--line)}
+.radar .cross{stroke:var(--line)}
+.radar .sweep{fill:var(--neon);opacity:.16;transform-origin:100px 100px;animation:sweep 5s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.radar .blip{fill:var(--neon);filter:drop-shadow(0 0 5px var(--neon));animation:pulse 2.4s infinite}
+.radar-cap{color:var(--dim);font-size:.88rem;text-align:center;margin:0}
+.radar-cap b{color:var(--neon);font-weight:400}
+
+/* experiência */
+.timeline{display:grid;gap:18px}
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0}
+@media(max-width:700px){.job{grid-template-columns:1fr}}
+.job-when{padding:18px;border-right:1px solid var(--line);color:var(--dim);font-size:.9rem}
+@media(max-width:700px){.job-when{border-right:0;border-bottom:1px dashed var(--line);padding-bottom:10px}}
+.job-when .anos{font-family:"VT323",monospace;font-size:1.7rem;color:var(--neon);text-shadow:var(--glow);line-height:1.1;display:block}
+.job-main{padding:18px}
+.job-main h3{margin:0;font-weight:400;font-size:1.15rem;color:var(--ink);letter-spacing:.04em}
+.job-main .onde{color:var(--neon);font-size:.9rem;letter-spacing:.08em;margin:2px 0 10px}
+.job-main p{color:var(--dim);margin:0 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);color:var(--dim);padding:5px 11px;font-size:.82rem;background:rgba(0,0,0,.35)}
+.tags li:hover{border-color:var(--neon);color:var(--neon)}
+
+/* projetos */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.projects{grid-template-columns:1fr}}
+.proj{padding:20px;display:flex;flex-direction:column;gap:0}
+.proj .ico{font-family:"VT323",monospace;font-size:2.1rem;color:var(--neon);text-shadow:var(--glow);line-height:1}
+.proj h3{margin:10px 0 2px;font-weight:400;font-size:1.25rem;color:var(--ink)}
+.proj .stack{color:var(--faint);font-size:.85rem;letter-spacing:.1em;margin:0 0 12px}
+.proj p{color:var(--dim);margin:0 0 14px}
+.proj ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px;color:var(--dim);font-size:.95rem}
+.proj ul li::before{content:"▸ ";color:var(--neon)}
+.proj .tags{margin-top:auto}
+
+/* habilidades */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.skills{grid-template-columns:1fr}}
+.skill{border:1px solid var(--line);background:var(--panel);padding:18px;position:relative}
+.skill:hover{border-color:var(--neon)}
+.skill .ico{font-family:"VT323",monospace;font-size:1.9rem;color:var(--neon);text-shadow:var(--glow);line-height:1}
+.skill h3{margin:10px 0 8px;font-weight:400;letter-spacing:.14em;font-size:.95rem;color:var(--ink)}
+.skill p{margin:0;color:var(--dim);font-size:.93rem}
+.skill .state{position:absolute;top:16px;right:16px;font-size:.68rem;letter-spacing:.18em;color:var(--neon)}
+.skill .state::before{content:"● ";animation:pulse 1.8s infinite}
+
+/* formação + contato */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.formacao .curso{font-family:"VT323",monospace;font-size:2rem;color:var(--neon);text-shadow:var(--glow);line-height:1.1;margin:0}
+.formacao p{color:var(--dim);margin:10px 0 0}
+.bar{height:14px;border:1px solid var(--line);margin-top:16px;position:relative;background:rgba(0,0,0,.5);overflow:hidden}
+.bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(.72);
+  background:repeating-linear-gradient(90deg,var(--neon) 0 8px,transparent 8px 11px);box-shadow:var(--glow)}
+.bar-label{display:flex;justify-content:space-between;color:var(--faint);font-size:.75rem;letter-spacing:.14em;margin-top:7px}
+.bar-label b{color:var(--neon);font-weight:400}
+.contato p{color:var(--dim);margin:0 0 18px}
+.contato .btn{width:100%;justify-content:center}
+.gh-note{margin-top:18px;border:1px dashed var(--line);padding:16px 18px;color:var(--dim);font-size:.93rem;background:rgba(0,0,0,.3)}
+.gh-note b{color:var(--ink);font-weight:400}
+.gh-note code{color:var(--neon);background:rgba(0,0,0,.55);border:1px solid var(--line);padding:1px 7px;font-size:.9em;word-break:break-all}
+.mini-btn{background:transparent;border:1px solid var(--line);color:var(--neon);padding:10px 16px;letter-spacing:.1em;font-size:.85rem;margin-top:12px}
+.mini-btn:hover{border-color:var(--neon);background:var(--neon-faint)}
+.feedback{color:var(--dim);font-size:.85rem;margin-left:10px}
+
+/* ===== efeitos especiais: entrada, brilho, hover e revelação ===== */
+.wrap{padding-bottom:118px}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--faint);border:2px solid var(--bg);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--neon)}
+.rain{position:fixed;inset:0;width:100%;height:100%;max-width:100vw;pointer-events:none;z-index:0;opacity:.3}
+.cursor-glow{position:fixed;top:0;left:0;width:540px;height:540px;margin:-270px 0 0 -270px;border-radius:50%;
+  pointer-events:none;z-index:1;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle,var(--neon-faint) 0%,transparent 62%)}
+@media(pointer:coarse){.cursor-glow{display:none}}
+
+@keyframes bootIn{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.boot{animation:bootIn .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes nameGlow{
+  0%,100%{text-shadow:0 0 6px var(--neon-soft),0 0 22px var(--neon-faint)}
+  50%{text-shadow:0 0 12px var(--neon),0 0 38px var(--neon-soft),0 0 78px var(--neon-faint)}}
+h1{animation:bootIn .8s cubic-bezier(.2,.7,.2,1) .08s both,nameGlow 3.4s ease-in-out 1s infinite}
+
+.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 10px var(--neon-soft),0 0 34px var(--neon-faint)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn .ico-wa{width:20px;height:20px;flex:none}
+@keyframes waPulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 0 18px rgba(37,211,102,.35)}
+  70%{box-shadow:0 0 0 15px rgba(37,211,102,0),0 0 18px rgba(37,211,102,.35)}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 0 18px rgba(37,211,102,.35)}}
+.btn.whats{background:#25d366;border-color:#25d366;color:#04240f;animation:waPulse 2.4s ease-out infinite}
+.btn.whats:hover{filter:brightness(1.07)}
+.hero-invite{margin:16px 0 0;color:var(--dim);font-size:.95rem}
+.hero-invite a{color:var(--neon);text-decoration:none;border-bottom:1px dashed var(--neon-soft);white-space:nowrap}
+.hero-invite a:hover{text-shadow:var(--glow);border-bottom-style:solid}
+
+/* letreiro de competências */
+.ticker{margin-top:38px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--panel);overflow:hidden;padding:11px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:tickMove 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{white-space:nowrap;color:var(--dim);letter-spacing:.16em;font-size:.85rem;padding-right:14px}
+.ticker-track b{color:var(--neon);font-weight:400;text-shadow:var(--glow)}
+@keyframes tickMove{to{transform:translateX(-50%)}}
+
+/* navegação com sublinhado animado */
+nav.menu a{position:relative}
+nav.menu a::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:2px;background:var(--neon);
+  box-shadow:var(--glow);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav.menu a:hover::after,nav.menu a.active::after{transform:scaleX(1)}
+nav.menu a.active{color:var(--neon);text-shadow:var(--glow)}
+
+/* painéis e cartões: brilho no hover + inclinação 3D leve (JS) */
+.panel,.skill{transition:border-color .25s ease,box-shadow .25s ease}
+.panel:hover,.skill:hover{border-color:var(--neon-soft);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 0 26px var(--neon-faint)}
+.proj,.skill{transition:border-color .25s ease,box-shadow .25s ease,transform .16s ease-out;will-change:transform}
+.proj:hover,.skill:hover{
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--neon-faint),transparent 65%),var(--panel)}
+
+/* radar: anéis de ping e rótulos dos contatos */
+.radar .ping{fill:none;stroke:var(--neon);stroke-width:1;transform-box:fill-box;transform-origin:center;
+  animation:ping 2.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.35);opacity:.85}75%,100%{transform:scale(3.4);opacity:0}}
+.radar text{fill:var(--dim);font-family:"Share Tech Mono",monospace;font-size:8.5px;letter-spacing:.14em}
+
+/* revelação das seções ao rolar (sem esconder conteúdo de quem não suporta) */
+@keyframes riseIn{from{opacity:.12;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes barFill{from{transform:scaleX(0)}to{transform:scaleX(.72)}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .sec-title,.sec-sub,.sobre,.timeline,.projects,.skills,.grid2{
+      animation:riseIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .bar i{animation:barFill linear both;animation-timeline:view();animation-range:entry 15% entry 90%}
+  }
+}
+
+/* botão flutuante de WhatsApp */
+@keyframes floatIn{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+.wa-float{position:fixed;right:18px;z-index:80;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  background:#25d366;color:#04240f;border:1px solid #25d366;border-radius:999px;
+  padding:13px 20px;letter-spacing:.08em;font-size:.95rem;min-height:52px;
+  animation:floatIn .6s cubic-bezier(.2,.7,.2,1) .7s backwards,waPulse 2.4s ease-out 1.6s infinite;
+  transition:transform .18s ease,filter .18s ease}
+.wa-float:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.07)}
+.wa-float:active{transform:scale(.97)}
+.wa-float .ico-wa{width:24px;height:24px;flex:none}
+@media(max-width:560px){
+  .wa-float{right:14px;padding:0;width:58px;height:58px;justify-content:center;border-radius:50%}
+  .wa-float .wa-label{display:none}
+  .wa-float .ico-wa{width:28px;height:28px}
+}
+
+.contato .btn + .btn{margin-top:12px}
+.contato .wa-num{display:block;text-align:center;color:var(--dim);font-size:.9rem;margin:12px 0 14px;letter-spacing:.06em}
+.contato .wa-num b{color:var(--neon);font-weight:400}
+
+@media (prefers-reduced-motion:reduce){
+  .boot,h1,.btn.whats,.wa-float,.ticker-track,.radar .ping{animation:none!important}
+  .cursor-glow,.rain{display:none}
+  .btn:hover,.wa-float:hover{transform:none}
+}
+
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;color:var(--faint);font-size:.82rem;letter-spacing:.08em}
+footer .end{color:var(--neon);text-shadow:var(--glow)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<canvas class="rain" id="rain" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="dot" aria-hidden="true"></span>LUCAS&nbsp;//&nbsp;CURRÍCULO&nbsp;ONLINE</div>
+    <div class="topright">
+      <div class="clock">MONGAGUÁ/SP · <b id="clock">--:--:--</b></div>
+      <div class="themes" role="group" aria-label="Cor do terminal">
+        <button type="button" data-theme-btn="verde" aria-pressed="true">VERDE</button>
+        <button type="button" data-theme-btn="ambar" aria-pressed="false">ÂMBAR</button>
+        <button type="button" data-theme-btn="ciano" aria-pressed="false">CIANO</button>
+      </div>
+    </div>
+    <nav class="menu" aria-label="Seções do currículo" style="flex-basis:100%">
+      <a href="#sobre">SOBRE</a>
+      <a href="#experiencia">EXPERIÊNCIA</a>
+      <a href="#projetos">PROJETOS</a>
+      <a href="#habilidades">HABILIDADES</a>
+      <a href="#formacao">FORMAÇÃO</a>
+      <a href="#contato">CONTATO</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="sig boot">SINAL ABERTO · DISPONÍVEL PARA OPORTUNIDADES</p>
+      <h1>LUCAS<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="cargo boot" style="--d:.18s"><b>Analista de Suporte de TI / Help Desk</b><br>e desenvolvedor júnior em formação</p>
+      <p class="lede boot" style="--d:.3s">Técnico de informática autônomo desde 2018, com experiência em <b>suporte remoto e presencial, hardware, redes e sistemas Windows/Linux</b>. Hoje curso <b>Análise e Desenvolvimento de Sistemas</b>, estudo JavaScript e busco meu primeiro emprego como desenvolvedor — sem deixar de resolver o problema de quem está do outro lado da tela.</p>
+      <div class="hero-cta boot" style="--d:.42s">
+        <a class="btn whats" href="https://wa.me/5513996229313?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20curr%C3%ADculo%20online%20e%20quero%20conversar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener"><svg class="ico-wa" aria-hidden="true"><use href="#ico-wa"/></svg>FALAR NO WHATSAPP</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/lucas-santos-dev-jr" target="_blank" rel="noopener">in&nbsp; LINKEDIN</a>
+        <a class="btn ghost" href="#projetos">&lt;/&gt; VER PROJETOS</a>
+      </div>
+      <p class="hero-invite boot" style="--d:.52s">Recrutador(a)? Fale <b style="color:var(--ink);font-weight:400">diretamente comigo</b> no WhatsApp: <a href="https://wa.me/5513996229313?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20curr%C3%ADculo%20online%20e%20quero%20conversar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener">+55 13 99622-9313</a></p>
+      <div class="hero-facts boot" style="--d:.62s" aria-label="Resumo rápido">
+        <div><span>BASE</span><strong>MONGAGUÁ/SP</strong></div>
+        <div><span>ANOS EM SUPORTE</span><strong data-count-from="2018">8</strong></div>
+        <div><span>PROJETOS EM DESTAQUE</span><strong data-count="2">2</strong></div>
+        <div><span>FORMAÇÃO</span><strong>ADS · CURSANDO</strong></div>
+      </div>
+    </div>
+
+    <div class="panel boot" style="--d:.35s" aria-label="Status profissional">
+      <div class="panel-head"><span>▣ STATUS DO OPERADOR</span><span class="tag">TEMPO REAL</span></div>
+      <div class="panel-body status-rows">
+        <div><span>OPERADOR</span><b>Lucas</b></div>
+        <div><span>FUNÇÃO</span><b>Suporte de TI / Help Desk</b></div>
+        <div><span>EM FORMAÇÃO</span><b>Desenvolvedor júnior</b></div>
+        <div><span>LOCAL</span><b>Mongaguá/SP</b></div>
+        <div><span>ESTUDANDO</span><b>ADS + JavaScript</b></div>
+        <div><span>STATUS</span><b><span class="ok">● ABERTO A OPORTUNIDADES</span></b></div>
+      </div>
+      <div class="term-mini" aria-hidden="true" style="border-top:1px solid var(--line)">
+        <p><span class="prompt">lucas@mongagua:~$</span> <span id="typed"></span><span class="cursor" style="width:.5em;height:.95em"></span></p>
+        <p class="out" id="typed-out">&nbsp;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span><b>✦</b> SUPORTE N1/N2 <b>✦</b> HELP DESK <b>✦</b> HARDWARE <b>✦</b> REDES LAN/WI-FI <b>✦</b> WINDOWS &amp; LINUX <b>✦</b> HTML · CSS · JAVASCRIPT <b>✦</b> ADS EM ANDAMENTO <b>✦</b> MONGAGUÁ/SP <b>✦</b> ABERTO A OPORTUNIDADES&nbsp;</span>
+      <span><b>✦</b> SUPORTE N1/N2 <b>✦</b> HELP DESK <b>✦</b> HARDWARE <b>✦</b> REDES LAN/WI-FI <b>✦</b> WINDOWS &amp; LINUX <b>✦</b> HTML · CSS · JAVASCRIPT <b>✦</b> ADS EM ANDAMENTO <b>✦</b> MONGAGUÁ/SP <b>✦</b> ABERTO A OPORTUNIDADES&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre" aria-labelledby="sobre-titulo">
+    <h2 class="sec-title" id="sobre-titulo">&gt; SOBRE</h2>
+    <p class="sec-sub">Do atendimento ao público ao código: uma trajetória de resolver problemas de gente de verdade.</p>
+    <div class="sobre">
+      <div class="panel"><div class="panel-body">
+        <p>Sou o <b>Lucas</b>, de <b>Mongaguá/SP</b>. Trabalho com tecnologia atendendo pessoas: desde <b>2018</b> atuo como <b>técnico de informática autônomo</b>, com suporte remoto e presencial, manutenção de hardware, instalação e configuração de <b>Windows e Linux</b>, redes <b>LAN/Wi-Fi</b> e roteadores, formatação, backup e recuperação de dados.</p>
+        <p>Antes disso, de <b>2011 a 2018</b>, fui <b>escriturário no setor público</b> — atendimento ao público, organização de documentos, controles e relatórios. É daí que vêm a paciência no atendimento, o capricho com registro e a mania de deixar tudo documentado.</p>
+        <p>Agora estou virando a chave para o desenvolvimento: curso <b>Análise e Desenvolvimento de Sistemas</b>, estudo <b>JavaScript</b> e construo ferramentas web a partir de problemas reais que vejo no trabalho — como o <b>RGA App</b> e o <b>COMAP Helper</b>, logo abaixo. Busco meu <b>primeiro emprego como desenvolvedor</b> e oportunidades em <b>suporte de TI / help desk</b> onde eu possa crescer nas duas frentes.</p>
+      </div></div>
+      <div class="panel">
+        <div class="panel-head"><span>◎ RADAR DE OPORTUNIDADES</span><span class="tag">VARREDURA ATIVA</span></div>
+        <div class="radar-box">
+          <svg class="radar" viewBox="0 0 200 200" role="img" aria-label="Radar decorativo com contatos representando suporte, desenvolvimento e estudos">
+            <circle class="ring" cx="100" cy="100" r="96"/>
+            <circle class="ring" cx="100" cy="100" r="64"/>
+            <circle class="ring" cx="100" cy="100" r="32"/>
+            <line class="cross" x1="100" y1="4" x2="100" y2="196"/>
+            <line class="cross" x1="4" y1="100" x2="196" y2="100"/>
+            <path class="sweep" d="M100 100 L100 4 A96 96 0 0 1 168 32 Z"/>
+            <circle class="ping" cx="142" cy="58" r="5"/>
+            <circle class="ping" cx="64" cy="138" r="5" style="animation-delay:.9s"/>
+            <circle class="ping" cx="152" cy="148" r="5" style="animation-delay:1.8s"/>
+            <circle class="blip" cx="142" cy="58" r="4"/>
+            <circle class="blip" cx="64" cy="138" r="4"/>
+            <circle class="blip" cx="152" cy="148" r="4"/>
+            <text x="150" y="55">SUPORTE</text>
+            <text x="18" y="141">DEV JR</text>
+            <text x="160" y="151">ADS</text>
+            <circle cx="100" cy="100" r="4" fill="var(--neon)"/>
+          </svg>
+          <p class="radar-cap">Contatos no radar: <b>suporte N1/N2</b> · <b>desenvolvedor júnior</b> · <b>back office técnico</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section id="experiencia" aria-labelledby="exp-titulo">
+    <h2 class="sec-title" id="exp-titulo">&gt; EXPERIÊNCIA</h2>
+    <p class="sec-sub">Registro de serviço — do balcão de atendimento à bancada de manutenção.</p>
+    <div class="timeline">
+      <article class="panel job">
+        <div class="job-when"><span class="anos">2018 — HOJE</span>Autônomo · Mongaguá/SP e remoto</div>
+        <div class="job-main">
+          <h3>Técnico de Informática Autônomo</h3>
+          <p class="onde">SUPORTE TÉCNICO · HARDWARE · REDES</p>
+          <p>Atendimento a clientes com suporte <b style="color:var(--ink)">remoto e presencial</b>: diagnóstico e manutenção de hardware, instalação e configuração de Windows e Linux, redes LAN/Wi-Fi e roteadores, formatação, backup e recuperação de dados. Trabalho direto com o usuário final — explicar o problema em linguagem simples faz parte do serviço.</p>
+          <ul class="tags">
+            <li>Suporte remoto e presencial</li><li>Hardware</li><li>Windows</li><li>Linux</li>
+            <li>Redes LAN / Wi-Fi</li><li>Roteadores</li><li>Formatação</li><li>Backup e recuperação</li>
+          </ul>
+        </div>
+      </article>
+      <article class="panel job">
+        <div class="job-when"><span class="anos">2011 — 2018</span>Setor público</div>
+        <div class="job-main">
+          <h3>Escriturário</h3>
+          <p class="onde">ATENDIMENTO · DOCUMENTOS · CONTROLES</p>
+          <p>Atendimento ao público, organização e tramitação de documentos, controles internos e elaboração de relatórios. Sete anos de rotina administrativa que me deram organização, atenção a prazos e facilidade para lidar com sistemas e registros.</p>
+          <ul class="tags">
+            <li>Atendimento ao público</li><li>Documentos</li><li>Controles internos</li><li>Relatórios</li><li>Rotina administrativa</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos" aria-labelledby="proj-titulo">
+    <h2 class="sec-title" id="proj-titulo">&gt; PROJETOS</h2>
+    <p class="sec-sub">Ferramentas que construí para problemas reais — a prova de que o estudo vira entrega.</p>
+    <div class="projects">
+      <article class="panel proj">
+        <div class="ico" aria-hidden="true">▤</div>
+        <h3>RGA App</h3>
+        <p class="stack">HTML · CSS · JAVASCRIPT</p>
+        <p>Aplicativo web para <b style="color:var(--ink)">cadastro e cálculo de horas</b>, criado para organizar registros de jornada sem depender de planilha manual.</p>
+        <ul>
+          <li>Cadastro de registros de horas</li>
+          <li>Cálculo automático dos totais</li>
+          <li>Interface simples, direto no navegador</li>
+        </ul>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      </article>
+      <article class="panel proj">
+        <div class="ico" aria-hidden="true">▦</div>
+        <h3>COMAP Helper</h3>
+        <p class="stack">FERRAMENTA WEB · CLASSIFICAÇÃO DNIT</p>
+        <p>Ferramenta web de apoio à <b style="color:var(--ink)">classificação de veículos pelas categorias do DNIT</b>, feita para acelerar a consulta durante a contagem volumétrica em vídeos de rodovias.</p>
+        <ul>
+          <li>Busca e filtros das classes de veículos</li>
+          <li>Contador de veículos e eixos</li>
+          <li>Exportação dos dados em CSV</li>
+        </ul>
+        <ul class="tags"><li>Busca e filtros</li><li>Contador</li><li>Exportação CSV</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades" aria-labelledby="hab-titulo">
+    <h2 class="sec-title" id="hab-titulo">&gt; HABILIDADES</h2>
+    <p class="sec-sub">Sistemas instalados e em operação — suporte, infraestrutura e desenvolvimento.</p>
+    <div class="skills">
+      <article class="skill"><div class="ico" aria-hidden="true">((·))</div><span class="state">ONLINE</span>
+        <h3>SUPORTE / HELP DESK</h3><p>Atendimento remoto e presencial, diagnóstico de problemas e orientação ao usuário em linguagem clara.</p></article>
+      <article class="skill"><div class="ico" aria-hidden="true">▣</div><span class="state">ONLINE</span>
+        <h3>HARDWARE</h3><p>Montagem, manutenção e troca de componentes; diagnóstico de falhas em desktops e notebooks.</p></article>
+      <article class="skill"><div class="ico" aria-hidden="true">▤</div><span class="state">ONLINE</span>
+        <h3>WINDOWS &amp; LINUX</h3><p>Instalação, formatação, configuração, backup e recuperação de dados nos dois sistemas.</p></article>
+      <article class="skill"><div class="ico" aria-hidden="true">◎</div><span class="state">ONLINE</span>
+        <h3>REDES</h3><p>Redes LAN e Wi-Fi, configuração de roteadores e resolução de problemas de conectividade.</p></article>
+      <article class="skill"><div class="ico" aria-hidden="true">&lt;/&gt;</div><span class="state">EM EVOLUÇÃO</span>
+        <h3>DESENVOLVIMENTO WEB</h3><p>HTML, CSS e JavaScript — projetos próprios publicados e estudo contínuo rumo à primeira vaga dev.</p></article>
+      <article class="skill"><div class="ico" aria-hidden="true">▲</div><span class="state">ONLINE</span>
+        <h3>ROTINA ADMINISTRATIVA</h3><p>Documentos, controles e relatórios com organização e atenção a prazos, da experiência no setor público.</p></article>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO + CONTATO -->
+  <section id="formacao" aria-labelledby="form-titulo">
+    <h2 class="sec-title" id="form-titulo">&gt; FORMAÇÃO &amp; CONTATO</h2>
+    <p class="sec-sub">Estudo em andamento e canal aberto para conversar.</p>
+    <div class="grid2">
+      <div class="panel formacao">
+        <div class="panel-head"><span>▣ FORMAÇÃO</span><span class="tag">EM ANDAMENTO</span></div>
+        <div class="panel-body">
+          <p class="curso">ANÁLISE E DESENVOLVIMENTO DE SISTEMAS</p>
+          <p>Graduação em andamento, combinada ao estudo prático de <b style="color:var(--ink)">JavaScript</b> e à construção de projetos web próprios. Objetivo: conquistar o <b style="color:var(--ink)">primeiro emprego como desenvolvedor</b>.</p>
+          <div class="bar" aria-hidden="true"><i></i></div>
+          <div class="bar-label"><span>PROGRESSO DA MISSÃO</span><b>CURSANDO ▸</b></div>
+        </div>
+      </div>
+
+      <div class="panel contato" id="contato">
+        <div class="panel-head"><span>▣ CONTATO</span><span class="tag">CANAL ABERTO</span></div>
+        <div class="panel-body">
+          <p>Quer falar sobre uma vaga de <b style="color:var(--ink)">suporte de TI / help desk</b> ou <b style="color:var(--ink)">desenvolvedor júnior</b>? Chama direto no meu WhatsApp — a mensagem já vem pronta, é só enviar. Se preferir, também estou no LinkedIn.</p>
+          <a class="btn whats" href="https://wa.me/5513996229313?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20curr%C3%ADculo%20online%20e%20quero%20conversar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener"><svg class="ico-wa" aria-hidden="true"><use href="#ico-wa"/></svg>FALAR DIRETO COMIGO NO WHATSAPP</a>
+          <span class="wa-num">WhatsApp direto: <b>+55 13 99622-9313</b></span>
+          <a class="btn ghost" href="https://www.linkedin.com/in/lucas-santos-dev-jr" target="_blank" rel="noopener">in&nbsp; FALAR COM O LUCAS NO LINKEDIN</a>
+          <div class="gh-note">
+            <b>Este currículo é um site estático</b> — um único <code>index.html</code> em HTML, CSS e JavaScript, pronto para publicar no <b>GitHub Pages</b>: basta subir o arquivo num repositório e ativar <b>Settings → Pages</b> na branch <code>main</code>.
+            <br>
+            <button type="button" class="mini-btn" id="download">⬇ BAIXAR ESTE INDEX.HTML</button>
+            <span class="feedback" id="feedback" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>LUCAS · MONGAGUÁ/SP · SUPORTE DE TI &amp; DESENVOLVEDOR JÚNIOR EM FORMAÇÃO</span>
+    <span class="end">FIM DA TRANSMISSÃO ▮</span>
+  </footer>
+</div>
+
+<a class="wa-float" href="https://wa.me/5513996229313?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20curr%C3%ADculo%20online%20e%20quero%20conversar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener" aria-label="Falar diretamente com Lucas no WhatsApp, +55 13 99622-9313"><svg class="ico-wa" aria-hidden="true"><use href="#ico-wa"/></svg><span class="wa-label">WhatsApp</span></a>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer=matchMedia("(pointer: fine)").matches;
+var neonColor="#00ff66";
+function refreshNeon(){
+  neonColor=getComputedStyle(document.documentElement).getPropertyValue("--neon").trim()||"#00ff66";
+}
+refreshNeon();
+
+/* estrelas */
+var cv=$("stars"),ctx=cv.getContext("2d"),stars=[];
+function sizeStars(){
+  cv.width=document.documentElement.clientWidth;
+  cv.height=document.documentElement.clientHeight;
+  stars=[];
+  for(var i=0;i<130;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.3,p:Math.random()*6.28});
+}
+sizeStars();addEventListener("resize",sizeStars);
+if(reduced){
+  ctx.fillStyle=neonColor;
+  for(var si=0;si<stars.length;si++){var ss=stars[si];
+    ctx.globalAlpha=.45;ctx.beginPath();ctx.arc(ss.x,ss.y,ss.r,0,6.29);ctx.fill();}
+  ctx.globalAlpha=1;
+}else{
+  (function draw(t){
+    if(!document.hidden){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      ctx.fillStyle=neonColor;
+      for(var i=0;i<stars.length;i++){var s=stars[i];
+        ctx.globalAlpha=.2+.5*Math.abs(Math.sin(t/1500+s.p));
+        ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.29);ctx.fill();}
+      ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(draw);
+  })(0);
+}
+
+/* chuva de código discreta no fundo */
+if(!reduced){
+  var rc=$("rain"),rctx=rc.getContext("2d"),drops=[],CHARS="01<>/\\|#$%&@ABCDEFXYZ";
+  function sizeRain(){
+    rc.width=document.documentElement.clientWidth;
+    rc.height=document.documentElement.clientHeight;
+    var cols=Math.max(8,Math.floor(rc.width/26));
+    drops=[];
+    for(var i=0;i<cols;i++)drops.push({x:i*26+8,y:Math.random()*rc.height,s:.6+Math.random()*1.4});
+  }
+  sizeRain();addEventListener("resize",sizeRain);
+  var lastRain=0;
+  (function rain(t){
+    requestAnimationFrame(rain);
+    if(document.hidden||t-lastRain<55)return;
+    lastRain=t;
+    rctx.globalCompositeOperation="destination-out";
+    rctx.fillStyle="rgba(0,0,0,.09)";
+    rctx.fillRect(0,0,rc.width,rc.height);
+    rctx.globalCompositeOperation="source-over";
+    rctx.font="13px 'Share Tech Mono',monospace";
+    rctx.fillStyle=neonColor;
+    for(var i=0;i<drops.length;i++){var d=drops[i];
+      rctx.globalAlpha=.32+Math.random()*.4;
+      rctx.fillText(CHARS[Math.floor(Math.random()*CHARS.length)],d.x,d.y);
+      d.y+=13*d.s;
+      if(d.y>rc.height+20){d.y=-20-Math.random()*220;d.s=.6+Math.random()*1.4;}
+    }
+    rctx.globalAlpha=1;
+  })(0);
+}
+
+/* brilho que acompanha o cursor (desktop) */
+if(!reduced&&finePointer){
+  var glow=$("cursor-glow"),gx=innerWidth/2,gy=innerHeight/3,tx=gx,ty=gy,glowOn=false;
+  addEventListener("pointermove",function(e){
+    tx=e.clientX;ty=e.clientY;
+    if(!glowOn){glowOn=true;glow.style.opacity="1";gx=tx;gy=ty;}
+  },{passive:true});
+  (function moveGlow(){
+    gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;
+    glow.style.transform="translate("+gx+"px,"+gy+"px)";
+    requestAnimationFrame(moveGlow);
+  })();
+}
+
+/* relógio */
+function pad(n){return (n<10?"0":"")+n}
+function tick(){var d=new Date();$("clock").textContent=pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
+tick();setInterval(tick,1000);
+
+/* tema */
+var themeBtns=document.querySelectorAll("[data-theme-btn]");
+themeBtns.forEach(function(b){
+  b.addEventListener("click",function(){
+    document.documentElement.setAttribute("data-theme",b.getAttribute("data-theme-btn"));
+    themeBtns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    refreshNeon();
+  });
+});
+
+/* terminal digitando */
+var LINES=[
+  ["quem-e-lucas","suporte de TI desde 2018 · dev júnior em formação"],
+  ["status --oportunidades","ABERTO · suporte N1/N2 · desenvolvedor júnior"],
+  ["cat formacao.txt","Análise e Desenvolvimento de Sistemas (cursando)"],
+  ["ls projetos/","rga-app/  comap-helper/"],
+  ["contato --whatsapp","+55 13 99622-9313 · fale direto comigo"]
+];
+var typed=$("typed"),out=$("typed-out"),li=0,ci=0,phase="type";
+if(reduced){
+  typed.textContent=LINES[0][0];out.textContent=LINES[0][1];
+}else{
+  (function step(){
+    var cmd=LINES[li][0];
+    if(phase==="type"){
+      ci++;typed.textContent=cmd.slice(0,ci);
+      if(ci>=cmd.length){phase="show";out.textContent=LINES[li][1];setTimeout(step,2400);return}
+      setTimeout(step,55+Math.random()*70);
+    }else{
+      phase="type";ci=0;li=(li+1)%LINES.length;
+      typed.textContent="";out.innerHTML="&nbsp;";
+      setTimeout(step,450);
+    }
+  })();
+}
+
+/* contadores animados (só números reais da página) */
+document.querySelectorAll("[data-count],[data-count-from]").forEach(function(el){
+  var target=el.hasAttribute("data-count-from")
+    ? Math.max(0,new Date().getFullYear()-parseInt(el.getAttribute("data-count-from"),10))
+    : parseInt(el.getAttribute("data-count"),10);
+  if(reduced||isNaN(target)){el.textContent=target;return;}
+  var start=null;
+  setTimeout(function(){
+    requestAnimationFrame(function count(t){
+      if(!start)start=t;
+      var p=Math.min(1,(t-start)/950),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e);
+      if(p<1)requestAnimationFrame(count);
+    });
+  },450);
+});
+
+/* cartões com inclinação 3D leve + holofote seguindo o cursor */
+if(!reduced&&finePointer){
+  document.querySelectorAll(".proj,.skill").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      card.style.setProperty("--mx",(px*100)+"%");
+      card.style.setProperty("--my",(py*100)+"%");
+      card.style.transform="perspective(820px) rotateX("+((.5-py)*5).toFixed(2)+"deg) rotateY("+((px-.5)*6).toFixed(2)+"deg) translateY(-3px)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform="";});
+  });
+}
+
+/* menu acende na seção visível */
+if("IntersectionObserver" in window){
+  var navLinks={};
+  document.querySelectorAll("nav.menu a").forEach(function(a){
+    navLinks[a.getAttribute("href").slice(1)]=a;
+  });
+  var navIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting&&navLinks[en.target.id]){
+        Object.keys(navLinks).forEach(function(k){navLinks[k].classList.remove("active")});
+        navLinks[en.target.id].classList.add("active");
+      }
+    });
+  },{rootMargin:"-38% 0px -55% 0px"});
+  ["sobre","experiencia","projetos","habilidades","formacao","contato"].forEach(function(id){
+    var el=$(id);if(el)navIO.observe(el);
+  });
+}
+
+/* baixar o próprio arquivo para o GitHub Pages */
+$("download").addEventListener("click",function(){
+  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="index.html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  $("feedback").textContent="index.html baixado ✓";
+});
+})();
+</script>
+</body>
+</html>
