@@ -472,13 +472,14 @@ footer .end{color:var(--neon);text-shadow:var(--glow)}
         <div class="ico" aria-hidden="true">▤</div>
         <h3>RGA App</h3>
         <p class="stack">HTML · CSS · JAVASCRIPT</p>
-        <p>Aplicativo web para <b style="color:var(--ink)">cadastro e cálculo de horas</b>, criado para organizar registros de jornada sem depender de planilha manual.</p>
+        <p>Sistema web criado para uma <b style="color:var(--ink)">necessidade real de trabalho</b>: registrar horas, calcular ganhos por produção e gerar relatórios, sem depender de planilha manual.</p>
         <ul>
-          <li>Cadastro de registros de horas</li>
-          <li>Cálculo automático dos totais</li>
-          <li>Interface simples, direto no navegador</li>
+          <li>Registro de horas e cálculo de ganhos por produção</li>
+          <li>Dashboard dinâmico e backup em JSON</li>
+          <li>Exportação de relatórios em PDF e Word</li>
         </ul>
         <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <a class="btn ghost" href="https://lucaslpds10.github.io/RGA_APP_3.0/" target="_blank" rel="noopener">VER O RGA APP AO VIVO</a>
       </article>
       <article class="panel proj">
         <div class="ico" aria-hidden="true">▦</div>
@@ -537,12 +538,6 @@ footer .end{color:var(--neon);text-shadow:var(--glow)}
           <a class="btn whats" href="https://wa.me/5513996229313?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20curr%C3%ADculo%20online%20e%20quero%20conversar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener"><svg class="ico-wa" aria-hidden="true"><use href="#ico-wa"/></svg>FALAR DIRETO COMIGO NO WHATSAPP</a>
           <span class="wa-num">WhatsApp direto: <b>+55 13 99622-9313</b></span>
           <a class="btn ghost" href="https://www.linkedin.com/in/lucas-santos-dev-jr" target="_blank" rel="noopener">in&nbsp; FALAR COM O LUCAS NO LINKEDIN</a>
-          <div class="gh-note">
-            <b>Este currículo é um site estático</b> — um único <code>index.html</code> em HTML, CSS e JavaScript, pronto para publicar no <b>GitHub Pages</b>: basta subir o arquivo num repositório e ativar <b>Settings → Pages</b> na branch <code>main</code>.
-            <br>
-            <button type="button" class="mini-btn" id="download">⬇ BAIXAR ESTE INDEX.HTML</button>
-            <span class="feedback" id="feedback" role="status"></span>
-          </div>
         </div>
       </div>
     </div>
@@ -733,17 +728,6 @@ if("IntersectionObserver" in window){
   });
 }
 
-/* baixar o próprio arquivo para o GitHub Pages */
-$("download").addEventListener("click",function(){
-  var html="<!doctype html>\n"+document.documentElement.outerHTML;
-  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="index.html";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-  $("feedback").textContent="index.html baixado ✓";
-});
 })();
 </script>
 </body>
